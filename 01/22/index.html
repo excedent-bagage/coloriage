@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>22 / 36 — Algérie Cosy : Voyage Culturel à Colorier</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header>
+    <a href="../" data-fr="Algérie Cosy : Voyage Culturel à Colorier" data-en="Cozy Algeria: A Cultural Coloring Journey">Algérie Cosy : Voyage Culturel à Colorier</a>
+    <div class="lang-toggle">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="badge" data-fr="Page 22 / 36 · Modèle couleur" data-en="Page 22 / 36 · Color Reference">Page 22 / 36</div>
+    <h1>Burnous Tuareg</h1>
+    <div class="art-card">
+      <img src="../img/22.jpg" alt="Burnous Tuareg" loading="eager">
+    </div>
+    <div class="caption" data-fr="Le savais-tu ? Le chèche (tagelmust) porté par les Touaregs peut mesurer plusieurs mètres de long : il protège à la fois du soleil brûlant, du vent de sable et du froid nocturne du Sahara." data-en="Did you know? A Tuareg cheche (tagelmust) headwrap can stretch several meters long, shielding travelers from the desert sun, blowing sand, and freezing Saharan nights.">Le savais-tu ? Le chèche (tagelmust) porté par les Touaregs peut mesurer plusieurs mètres de long : il protège à la fois du soleil brûlant, du vent de sable et du froid nocturne du Sahara.</div>
+    <div class="nav-row">
+      <a class="btn secondary" href="../21/" data-fr="← Précédent" data-en="← Previous">← Précédent</a>
+      <a class="btn secondary" href="../" data-fr="Toutes les pages" data-en="All pages">Toutes les pages</a>
+      <a class="btn" href="../23/" data-fr="Suivant →" data-en="Next →">Suivant →</a>
+    </div>
+  </main>
+  <footer>Excédent Bagage · Coloriage</footer>
+  
+<script>
+(function() {
+  const params = new URLSearchParams(location.search);
+  const urlLang = params.get('l');
+  const saved = localStorage.getItem('eb_lang');
+  const browser = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  let lang = (urlLang === 'fr' || urlLang === 'en') ? urlLang : (saved || browser);
+
+  function apply(l) {
+    lang = l;
+    localStorage.setItem('eb_lang', l);
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + l);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === l);
+    });
+  }
+
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => apply(btn.dataset.lang));
+  });
+  apply(lang);
+})();
+</script>
+
+</body>
+</html>

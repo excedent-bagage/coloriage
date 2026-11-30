@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>34 / 36 — Algérie Cosy : Voyage Culturel à Colorier</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header>
+    <a href="../" data-fr="Algérie Cosy : Voyage Culturel à Colorier" data-en="Cozy Algeria: A Cultural Coloring Journey">Algérie Cosy : Voyage Culturel à Colorier</a>
+    <div class="lang-toggle">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="badge" data-fr="Page 34 / 36 · Modèle couleur" data-en="Page 34 / 36 · Color Reference">Page 34 / 36</div>
+    <h1>Algiers Fishing Port</h1>
+    <div class="art-card">
+      <img src="../img/34.jpg" alt="Algiers Fishing Port" loading="eager">
+    </div>
+    <div class="caption" data-fr="Le savais-tu ? Le nom d&#x27;Alger (El-Djazaïr, « les îles ») vient des quatre petits îlots rocheux qui faisaient face au port avant d&#x27;être reliés à la terre ferme au XVIe siècle." data-en="Did you know? The name Algiers (El-Djazaïr, meaning &quot;the islands&quot;) comes from four rocky islets that once stood off its harbor before being connected to the mainland in the 16th century.">Le savais-tu ? Le nom d&#x27;Alger (El-Djazaïr, « les îles ») vient des quatre petits îlots rocheux qui faisaient face au port avant d&#x27;être reliés à la terre ferme au XVIe siècle.</div>
+    <div class="nav-row">
+      <a class="btn secondary" href="../33/" data-fr="← Précédent" data-en="← Previous">← Précédent</a>
+      <a class="btn secondary" href="../" data-fr="Toutes les pages" data-en="All pages">Toutes les pages</a>
+      <a class="btn" href="../35/" data-fr="Suivant →" data-en="Next →">Suivant →</a>
+    </div>
+  </main>
+  <footer>Excédent Bagage · Coloriage</footer>
+  
+<script>
+(function() {
+  const params = new URLSearchParams(location.search);
+  const urlLang = params.get('l');
+  const saved = localStorage.getItem('eb_lang');
+  const browser = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  let lang = (urlLang === 'fr' || urlLang === 'en') ? urlLang : (saved || browser);
+
+  function apply(l) {
+    lang = l;
+    localStorage.setItem('eb_lang', l);
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + l);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === l);
+    });
+  }
+
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => apply(btn.dataset.lang));
+  });
+  apply(lang);
+})();
+</script>
+
+</body>
+</html>

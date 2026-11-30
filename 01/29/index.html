@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>29 / 36 — Algérie Cosy : Voyage Culturel à Colorier</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header>
+    <a href="../" data-fr="Algérie Cosy : Voyage Culturel à Colorier" data-en="Cozy Algeria: A Cultural Coloring Journey">Algérie Cosy : Voyage Culturel à Colorier</a>
+    <div class="lang-toggle">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="badge" data-fr="Page 29 / 36 · Modèle couleur" data-en="Page 29 / 36 · Color Reference">Page 29 / 36</div>
+    <h1>El Aars Wedding Joy</h1>
+    <div class="art-card">
+      <img src="../img/29.jpg" alt="El Aars Wedding Joy" loading="eager">
+    </div>
+    <div class="caption" data-fr="Le savais-tu ? Dans un mariage algérien (El-Aars), la cérémonie du henné symbolise la bénédiction, la joie et la prospérité pour les mariés, rythmée par la darbouka, le bendir et les youyous." data-en="Did you know? At an Algerian wedding (El-Aars), the henna ceremony symbolizes blessing, joy, and prosperity for the couple, celebrated with darbuka drums, bendir rhythms, and ululations.">Le savais-tu ? Dans un mariage algérien (El-Aars), la cérémonie du henné symbolise la bénédiction, la joie et la prospérité pour les mariés, rythmée par la darbouka, le bendir et les youyous.</div>
+    <div class="nav-row">
+      <a class="btn secondary" href="../28/" data-fr="← Précédent" data-en="← Previous">← Précédent</a>
+      <a class="btn secondary" href="../" data-fr="Toutes les pages" data-en="All pages">Toutes les pages</a>
+      <a class="btn" href="../30/" data-fr="Suivant →" data-en="Next →">Suivant →</a>
+    </div>
+  </main>
+  <footer>Excédent Bagage · Coloriage</footer>
+  
+<script>
+(function() {
+  const params = new URLSearchParams(location.search);
+  const urlLang = params.get('l');
+  const saved = localStorage.getItem('eb_lang');
+  const browser = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  let lang = (urlLang === 'fr' || urlLang === 'en') ? urlLang : (saved || browser);
+
+  function apply(l) {
+    lang = l;
+    localStorage.setItem('eb_lang', l);
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + l);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === l);
+    });
+  }
+
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => apply(btn.dataset.lang));
+  });
+  apply(lang);
+})();
+</script>
+
+</body>
+</html>

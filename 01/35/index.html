@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>35 / 36 — Algérie Cosy : Voyage Culturel à Colorier</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header>
+    <a href="../" data-fr="Algérie Cosy : Voyage Culturel à Colorier" data-en="Cozy Algeria: A Cultural Coloring Journey">Algérie Cosy : Voyage Culturel à Colorier</a>
+    <div class="lang-toggle">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="badge" data-fr="Page 35 / 36 · Modèle couleur" data-en="Page 35 / 36 · Color Reference">Page 35 / 36</div>
+    <h1>Algeria Discovery Map</h1>
+    <div class="art-card">
+      <img src="../img/35.jpg" alt="Algeria Discovery Map" loading="eager">
+    </div>
+    <div class="caption" data-fr="Le savais-tu ? Avec une superficie de 2 381 741 km², l&#x27;Algérie est le plus grand pays d&#x27;Afrique et du bassin méditerranéen, et le Sahara couvre plus de 80 % de son territoire." data-en="Did you know? Covering 2,381,741 square kilometers, Algeria is the largest country in Africa and on the Mediterranean Sea, with the Sahara Desert spanning over 80% of its land.">Le savais-tu ? Avec une superficie de 2 381 741 km², l&#x27;Algérie est le plus grand pays d&#x27;Afrique et du bassin méditerranéen, et le Sahara couvre plus de 80 % de son territoire.</div>
+    <div class="nav-row">
+      <a class="btn secondary" href="../34/" data-fr="← Précédent" data-en="← Previous">← Précédent</a>
+      <a class="btn secondary" href="../" data-fr="Toutes les pages" data-en="All pages">Toutes les pages</a>
+      <a class="btn" href="../36/" data-fr="Suivant →" data-en="Next →">Suivant →</a>
+    </div>
+  </main>
+  <footer>Excédent Bagage · Coloriage</footer>
+  
+<script>
+(function() {
+  const params = new URLSearchParams(location.search);
+  const urlLang = params.get('l');
+  const saved = localStorage.getItem('eb_lang');
+  const browser = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  let lang = (urlLang === 'fr' || urlLang === 'en') ? urlLang : (saved || browser);
+
+  function apply(l) {
+    lang = l;
+    localStorage.setItem('eb_lang', l);
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + l);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === l);
+    });
+  }
+
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => apply(btn.dataset.lang));
+  });
+  apply(lang);
+})();
+</script>
+
+</body>
+</html>

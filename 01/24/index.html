@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>24 / 36 — Algérie Cosy : Voyage Culturel à Colorier</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header>
+    <a href="../" data-fr="Algérie Cosy : Voyage Culturel à Colorier" data-en="Cozy Algeria: A Cultural Coloring Journey">Algérie Cosy : Voyage Culturel à Colorier</a>
+    <div class="lang-toggle">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="badge" data-fr="Page 24 / 36 · Modèle couleur" data-en="Page 24 / 36 · Color Reference">Page 24 / 36</div>
+    <h1>Yennayer Harvest</h1>
+    <div class="art-card">
+      <img src="../img/24.jpg" alt="Yennayer Harvest" loading="eager">
+    </div>
+    <div class="caption" data-fr="Le savais-tu ? Le calendrier amazigh débute en 950 avant J.-C. (date de l&#x27;avènement du pharaon d&#x27;origine libyco-berbère Chichnaq Ier), ce qui fait de 2026 l&#x27;année amazighe 2976 !" data-en="Did you know? The Amazigh calendar starts in 950 BCE—marking the reign of Pharaoh Shoshenq I of Libyan-Berber descent—which makes Gregorian year 2026 the Amazigh year 2976!">Le savais-tu ? Le calendrier amazigh débute en 950 avant J.-C. (date de l&#x27;avènement du pharaon d&#x27;origine libyco-berbère Chichnaq Ier), ce qui fait de 2026 l&#x27;année amazighe 2976 !</div>
+    <div class="nav-row">
+      <a class="btn secondary" href="../23/" data-fr="← Précédent" data-en="← Previous">← Précédent</a>
+      <a class="btn secondary" href="../" data-fr="Toutes les pages" data-en="All pages">Toutes les pages</a>
+      <a class="btn" href="../25/" data-fr="Suivant →" data-en="Next →">Suivant →</a>
+    </div>
+  </main>
+  <footer>Excédent Bagage · Coloriage</footer>
+  
+<script>
+(function() {
+  const params = new URLSearchParams(location.search);
+  const urlLang = params.get('l');
+  const saved = localStorage.getItem('eb_lang');
+  const browser = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  let lang = (urlLang === 'fr' || urlLang === 'en') ? urlLang : (saved || browser);
+
+  function apply(l) {
+    lang = l;
+    localStorage.setItem('eb_lang', l);
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + l);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === l);
+    });
+  }
+
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => apply(btn.dataset.lang));
+  });
+  apply(lang);
+})();
+</script>
+
+</body>
+</html>
