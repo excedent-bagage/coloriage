@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>01 / 36 — Mon Ramadan en Algérie</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header>
+    <a href="../" data-fr="Mon Ramadan en Algérie" data-en="My Ramadan in Algeria">Mon Ramadan en Algérie</a>
+    <div class="lang-toggle">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="badge" data-fr="Page 01 / 36 · Modèle couleur" data-en="Page 01 / 36 · Color Reference">Page 01 / 36</div>
+    <h1>Ramadan Moon Tracker</h1>
+    <div class="art-card">
+      <img src="../img/01.jpg" alt="Ramadan Moon Tracker" loading="eager">
+    </div>
+    <div class="caption" data-fr="Chaque soir après le ftour, colorie une lune. Le Ramadan dure 29 ou 30 jours. Si l’Aïd arrive après le 29e jour, colorie la dernière lune le matin de l’Aïd !" data-en="After ftour, color one moon each evening. Ramadan lasts 29 or 30 days. If Eid comes after day 29, color the last moon on Eid morning!">Chaque soir après le ftour, colorie une lune. Le Ramadan dure 29 ou 30 jours. Si l’Aïd arrive après le 29e jour, colorie la dernière lune le matin de l’Aïd !</div>
+    <div class="nav-row">
+      <a class="btn secondary disabled" href="#" data-fr="← Précédent" data-en="← Previous">← Précédent</a>
+      <a class="btn secondary" href="../" data-fr="Toutes les pages" data-en="All pages">Toutes les pages</a>
+      <a class="btn" href="../02/" data-fr="Suivant →" data-en="Next →">Suivant →</a>
+    </div>
+  </main>
+  <footer>Excédent Bagage · Coloriage</footer>
+  
+<script>
+(function() {
+  const params = new URLSearchParams(location.search);
+  const urlLang = params.get('l');
+  const saved = localStorage.getItem('eb_lang');
+  const browser = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  let lang = (urlLang === 'fr' || urlLang === 'en') ? urlLang : (saved || browser);
+
+  function apply(l) {
+    lang = l;
+    localStorage.setItem('eb_lang', l);
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + l);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === l);
+    });
+  }
+
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => apply(btn.dataset.lang));
+  });
+  apply(lang);
+})();
+</script>
+
+</body>
+</html>
