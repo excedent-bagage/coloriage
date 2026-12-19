@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>18 / 30 — Zellige d&#x27;Algérie à Colorier</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header>
+    <a href="../" data-fr="Zellige d&#x27;Algérie à Colorier" data-en="Algerian Zellige Coloring Book">Zellige d&#x27;Algérie à Colorier</a>
+    <div class="lang-toggle">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="badge" data-fr="Page 18 / 30 · Modèle couleur" data-en="Page 18 / 30 · Color Reference">Page 18 / 30</div>
+    <h1>Wave Diamond Border</h1>
+    <div class="art-card">
+      <img src="../img/18.jpg" alt="Wave Diamond Border" loading="eager">
+    </div>
+    <div class="caption" data-fr="Les frises horizontales marquent une transition élégante entre le soubassement en zellige, qui protège les murs de l&#x27;humidité, et les surfaces supérieures blanchies ou sculptées." data-en="Horizontal tile friezes create a graceful transition between the lower zellige dado—which protects walls from moisture—and the whitewashed or carved plaster above.">Les frises horizontales marquent une transition élégante entre le soubassement en zellige, qui protège les murs de l&#x27;humidité, et les surfaces supérieures blanchies ou sculptées.</div>
+    <div class="nav-row">
+      <a class="btn secondary" href="../17/" data-fr="← Précédent" data-en="← Previous">← Précédent</a>
+      <a class="btn secondary" href="../" data-fr="Toutes les pages" data-en="All pages">Toutes les pages</a>
+      <a class="btn" href="../19/" data-fr="Suivant →" data-en="Next →">Suivant →</a>
+    </div>
+  </main>
+  <footer>Excédent Bagage · Coloriage</footer>
+  
+<script>
+(function() {
+  const params = new URLSearchParams(location.search);
+  const urlLang = params.get('l');
+  const saved = localStorage.getItem('eb_lang');
+  const browser = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  let lang = (urlLang === 'fr' || urlLang === 'en') ? urlLang : (saved || browser);
+
+  function apply(l) {
+    lang = l;
+    localStorage.setItem('eb_lang', l);
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + l);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === l);
+    });
+  }
+
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => apply(btn.dataset.lang));
+  });
+  apply(lang);
+})();
+</script>
+
+</body>
+</html>

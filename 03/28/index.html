@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>28 / 30 — Zellige d&#x27;Algérie à Colorier</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header>
+    <a href="../" data-fr="Zellige d&#x27;Algérie à Colorier" data-en="Algerian Zellige Coloring Book">Zellige d&#x27;Algérie à Colorier</a>
+    <div class="lang-toggle">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="badge" data-fr="Page 28 / 30 · Modèle couleur" data-en="Page 28 / 30 · Color Reference">Page 28 / 30</div>
+    <h1>Royal Palace Panorama</h1>
+    <div class="art-card">
+      <img src="../img/28.jpg" alt="Royal Palace Panorama" loading="eager">
+    </div>
+    <div class="caption" data-fr="Conçus comme des havres tournés vers l&#x27;intérieur, les palais algériens affichent des façades sobres sur la rue et réservent toute leur splendeur géométrique au patio." data-en="Designed as inward-facing sanctuaries, Algerian palaces present modest facades to the street and reserve their full geometric splendor for the inner courtyard.">Conçus comme des havres tournés vers l&#x27;intérieur, les palais algériens affichent des façades sobres sur la rue et réservent toute leur splendeur géométrique au patio.</div>
+    <div class="nav-row">
+      <a class="btn secondary" href="../27/" data-fr="← Précédent" data-en="← Previous">← Précédent</a>
+      <a class="btn secondary" href="../" data-fr="Toutes les pages" data-en="All pages">Toutes les pages</a>
+      <a class="btn" href="../29/" data-fr="Suivant →" data-en="Next →">Suivant →</a>
+    </div>
+  </main>
+  <footer>Excédent Bagage · Coloriage</footer>
+  
+<script>
+(function() {
+  const params = new URLSearchParams(location.search);
+  const urlLang = params.get('l');
+  const saved = localStorage.getItem('eb_lang');
+  const browser = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  let lang = (urlLang === 'fr' || urlLang === 'en') ? urlLang : (saved || browser);
+
+  function apply(l) {
+    lang = l;
+    localStorage.setItem('eb_lang', l);
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + l);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === l);
+    });
+  }
+
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => apply(btn.dataset.lang));
+  });
+  apply(lang);
+})();
+</script>
+
+</body>
+</html>

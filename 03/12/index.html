@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>12 / 30 — Zellige d&#x27;Algérie à Colorier</title>
+  <link rel="stylesheet" href="../../style.css">
+</head>
+<body>
+  <header>
+    <a href="../" data-fr="Zellige d&#x27;Algérie à Colorier" data-en="Algerian Zellige Coloring Book">Zellige d&#x27;Algérie à Colorier</a>
+    <div class="lang-toggle">
+      <button type="button" data-lang="fr">FR</button>
+      <button type="button" data-lang="en">EN</button>
+    </div>
+  </header>
+  <main>
+    <div class="badge" data-fr="Page 12 / 30 · Modèle couleur" data-en="Page 12 / 30 · Color Reference">Page 12 / 30</div>
+    <h1>Palace Niche Lanterns</h1>
+    <div class="art-card">
+      <img src="../img/12.jpg" alt="Palace Niche Lanterns" loading="eager">
+    </div>
+    <div class="caption" data-fr="Tapissées de carreaux brillants, les niches murales amplifient la lueur des lanternes en cuivre ajouré et projettent des arabesques d&#x27;ombre et de lumière à la tombée du soir." data-en="Lined with glossy ceramic tiles, recessed wall niches amplify the glow of pierced-brass lanterns, casting delicate arabesques of light and shadow at dusk.">Tapissées de carreaux brillants, les niches murales amplifient la lueur des lanternes en cuivre ajouré et projettent des arabesques d&#x27;ombre et de lumière à la tombée du soir.</div>
+    <div class="nav-row">
+      <a class="btn secondary" href="../11/" data-fr="← Précédent" data-en="← Previous">← Précédent</a>
+      <a class="btn secondary" href="../" data-fr="Toutes les pages" data-en="All pages">Toutes les pages</a>
+      <a class="btn" href="../13/" data-fr="Suivant →" data-en="Next →">Suivant →</a>
+    </div>
+  </main>
+  <footer>Excédent Bagage · Coloriage</footer>
+  
+<script>
+(function() {
+  const params = new URLSearchParams(location.search);
+  const urlLang = params.get('l');
+  const saved = localStorage.getItem('eb_lang');
+  const browser = (navigator.language || 'fr').toLowerCase().startsWith('fr') ? 'fr' : 'en';
+  let lang = (urlLang === 'fr' || urlLang === 'en') ? urlLang : (saved || browser);
+
+  function apply(l) {
+    lang = l;
+    localStorage.setItem('eb_lang', l);
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      el.textContent = el.getAttribute('data-' + l);
+    });
+    document.querySelectorAll('.lang-toggle button').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.lang === l);
+    });
+  }
+
+  document.querySelectorAll('.lang-toggle button').forEach(btn => {
+    btn.addEventListener('click', () => apply(btn.dataset.lang));
+  });
+  apply(lang);
+})();
+</script>
+
+</body>
+</html>
